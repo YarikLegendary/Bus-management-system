@@ -39,7 +39,6 @@ public class AuthController {
                                    HttpServletRequest request,
                                    HttpServletResponse response) {
         try {
-            // Проверка email и пароля
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
                             loginRequest.getEmail(),
@@ -47,7 +46,6 @@ public class AuthController {
                     )
             );
 
-            // Установка аутентификации и сохранение в сессию
             SecurityContext context = SecurityContextHolder.createEmptyContext();
             context.setAuthentication(authentication);
             SecurityContextHolder.setContext(context);
